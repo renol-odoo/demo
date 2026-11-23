@@ -10,6 +10,7 @@ Organize the events of the campus (talks, workshops, hackathons, ...) and see
 at a glance how many seats are still available thanks to a colored badge.
     """,
     'depends': ['base', 'web'],
+    'auto_install': True,
     'data': [
         'security/ir.access.csv',
         'views/campus_event_views.xml',

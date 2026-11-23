@@ -10,6 +10,7 @@ Students (Lab Users) can request to borrow lab equipment (laptops, cameras,
 Raspberry Pi, ...). Lab Managers review and approve or refuse those requests.
     """,
     'depends': ['base', 'web'],
+    'auto_install': True,
     'data': [
         'security/campus_equipment_security.xml',
         'security/ir.access.csv',

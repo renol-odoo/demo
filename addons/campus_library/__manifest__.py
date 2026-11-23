@@ -10,6 +10,7 @@ Librarians register the members of the library (students and staff), the books,
 and the loans. The due date of a loan depends on the type of member.
     """,
     'depends': ['base', 'web'],
+    'auto_install': True,
     'data': [
         'security/ir.access.csv',
         'views/campus_library_member_views.xml',
