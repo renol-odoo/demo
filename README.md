@@ -93,7 +93,7 @@ git switch master
 
 Open <http://localhost:8069> and log in with `admin` / `admin`.
 
-Congrats, you're now running locally your own odoo Community ! 🥳
+Congrats, you're now running locally your own Odoo Community ! 🥳
 
 `--dev=all` reloads the server when you change Python files and
 re-reads XML views, which saves time. More details on odoo CLI [here](https://www.odoo.com/documentation/master/developer/reference/cli.html)  
