@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="campus_event.SeatsBadgeField">
+        <span t-attf-class="o_seats_badge badge rounded-pill text-bg-{{ this.badge.color }}" t-out="this.badge.label"/>
+    </t>
+
+</templates>

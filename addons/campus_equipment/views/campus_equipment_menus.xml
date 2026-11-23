@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_campus_equipment_root" name="Lab Equipment"
+              groups="campus_equipment.group_user" sequence="50"/>
+    <menuitem id="menu_campus_equipment_loan" name="Loan Requests"
+              parent="menu_campus_equipment_root" action="campus_equipment_loan_action" sequence="10"/>
+    <menuitem id="menu_campus_equipment" name="Equipment"
+              parent="menu_campus_equipment_root" action="campus_equipment_action" sequence="20"/>
+</odoo>

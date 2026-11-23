@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Members -->
+    <record id="member_emma" model="campus.library.member">
+        <field name="name">Emma Peeters</field>
+        <field name="email">emma.peeters@campus.example.com</field>
+        <field name="member_type">student</field>
+    </record>
+    <record id="member_lucas" model="campus.library.member">
+        <field name="name">Lucas Dubois</field>
+        <field name="email">lucas.dubois@campus.example.com</field>
+        <field name="member_type">student</field>
+    </record>
+    <record id="member_prof_martin" model="campus.library.member">
+        <field name="name">Prof. Sophie Martin</field>
+        <field name="email">sophie.martin@campus.example.com</field>
+        <field name="member_type">staff</field>
+    </record>
+
+    <!-- Books -->
+    <record id="book_clean_code" model="campus.library.book">
+        <field name="name">Clean Code</field>
+        <field name="author">Robert C. Martin</field>
+        <field name="isbn">9780132350884</field>
+    </record>
+    <record id="book_pragmatic" model="campus.library.book">
+        <field name="name">The Pragmatic Programmer</field>
+        <field name="author">David Thomas, Andrew Hunt</field>
+        <field name="isbn">9780135957059</field>
+    </record>
+    <record id="book_sicp" model="campus.library.book">
+        <field name="name">Structure and Interpretation of Computer Programs</field>
+        <field name="author">Harold Abelson, Gerald Jay Sussman</field>
+        <field name="isbn">9780262510875</field>
+    </record>
+    <record id="book_ddia" model="campus.library.book">
+        <field name="name">Designing Data-Intensive Applications</field>
+        <field name="author">Martin Kleppmann</field>
+        <field name="isbn">9781449373320</field>
+    </record>
+    <record id="book_sql" model="campus.library.book">
+        <field name="name">SQL Performance Explained</field>
+        <field name="author">Markus Winand</field>
+        <field name="isbn">9783950307825</field>
+    </record>
+
+    <!-- Loans -->
+    <record id="loan_emma_clean_code" model="campus.library.loan">
+        <field name="book_id" ref="book_clean_code"/>
+        <field name="member_id" ref="member_emma"/>
+        <field name="loan_date" eval="(DateTime.today() - relativedelta(days=3)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="loan_lucas_sicp" model="campus.library.loan">
+        <field name="book_id" ref="book_sicp"/>
+        <field name="member_id" ref="member_lucas"/>
+        <field name="loan_date" eval="(DateTime.today() - relativedelta(days=20)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="loan_martin_ddia" model="campus.library.loan">
+        <field name="book_id" ref="book_ddia"/>
+        <field name="member_id" ref="member_prof_martin"/>
+        <field name="loan_date" eval="(DateTime.today() - relativedelta(days=20)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="loan_lucas_pragmatic" model="campus.library.loan">
+        <field name="book_id" ref="book_pragmatic"/>
+        <field name="member_id" ref="member_lucas"/>
+        <field name="loan_date" eval="(DateTime.today() - relativedelta(days=40)).strftime('%Y-%m-%d')"/>
+        <field name="return_date" eval="(DateTime.today() - relativedelta(days=30)).strftime('%Y-%m-%d')"/>
+    </record>
+</odoo>

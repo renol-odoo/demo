@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_campus_library_member_user,Library members: internal users,campus.library.member,base.group_user,crud,
+access_campus_library_book_user,Library books: internal users,campus.library.book,base.group_user,crud,
+access_campus_library_loan_user,Library loans: internal users,campus.library.loan,base.group_user,crud,

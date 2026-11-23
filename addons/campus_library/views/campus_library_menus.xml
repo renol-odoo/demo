@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_campus_library_root" name="Library" sequence="60"/>
+    <menuitem id="menu_campus_library_loan" name="Loans" parent="menu_campus_library_root"
+              action="campus_library_loan_action" sequence="10"/>
+    <menuitem id="menu_campus_library_book" name="Books" parent="menu_campus_library_root"
+              action="campus_library_book_action" sequence="20"/>
+    <menuitem id="menu_campus_library_member" name="Members" parent="menu_campus_library_root"
+              action="campus_library_member_action" sequence="30"/>
+</odoo>

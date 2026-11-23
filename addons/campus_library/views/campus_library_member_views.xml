@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="campus_library_member_view_list" model="ir.ui.view">
+        <field name="name">campus.library.member.list</field>
+        <field name="model">campus.library.member</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="email"/>
+                <field name="member_type"/>
+                <field name="loan_count" string="Loans"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="campus_library_member_view_form" model="ir.ui.view">
+        <field name="name">campus.library.member.form</field>
+        <field name="model">campus.library.member</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. John Doe"/></h1>
+                    </div>
+                    <group>
+                        <field name="email" widget="email"/>
+                        <field name="member_type" widget="radio" options="{'horizontal': true}"/>
+                    </group>
+                    <notebook>
+                        <page string="Loans" name="loans">
+                            <field name="loan_ids" readonly="1">
+                                <list>
+                                    <field name="book_id"/>
+                                    <field name="loan_date"/>
+                                    <field name="due_date"/>
+                                    <field name="return_date"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="campus_library_member_action" model="ir.actions.act_window">
+        <field name="name">Members</field>
+        <field name="res_model">campus.library.member</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

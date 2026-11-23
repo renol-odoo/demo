@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Users (login / password) : alice / alice, charlie / charlie, bob / bob -->
+    <record id="user_alice" model="res.users" context="{'no_reset_password': True}">
+        <field name="name">Alice (student)</field>
+        <field name="login">alice</field>
+        <field name="password">alice</field>
+        <field name="group_ids" eval="[Command.set([ref('campus_equipment.group_user')])]"/>
+    </record>
+    <record id="user_charlie" model="res.users" context="{'no_reset_password': True}">
+        <field name="name">Charlie (student)</field>
+        <field name="login">charlie</field>
+        <field name="password">charlie</field>
+        <field name="group_ids" eval="[Command.set([ref('campus_equipment.group_user')])]"/>
+    </record>
+    <record id="user_bob" model="res.users" context="{'no_reset_password': True}">
+        <field name="name">Bob (lab manager)</field>
+        <field name="login">bob</field>
+        <field name="password">bob</field>
+        <field name="group_ids" eval="[Command.set([ref('campus_equipment.group_manager')])]"/>
+    </record>
+
+    <!-- Equipment -->
+    <record id="equipment_laptop_1" model="campus.equipment">
+        <field name="name">Dell Latitude 7450</field>
+        <field name="category">laptop</field>
+        <field name="serial_number">LAB-LT-001</field>
+    </record>
+    <record id="equipment_laptop_2" model="campus.equipment">
+        <field name="name">Lenovo ThinkPad T14</field>
+        <field name="category">laptop</field>
+        <field name="serial_number">LAB-LT-002</field>
+    </record>
+    <record id="equipment_rpi" model="campus.equipment">
+        <field name="name">Raspberry Pi 5 kit</field>
+        <field name="category">microcontroller</field>
+        <field name="serial_number">LAB-MC-001</field>
+    </record>
+    <record id="equipment_arduino" model="campus.equipment">
+        <field name="name">Arduino Uno R4 kit</field>
+        <field name="category">microcontroller</field>
+        <field name="serial_number">LAB-MC-002</field>
+    </record>
+    <record id="equipment_camera" model="campus.equipment">
+        <field name="name">Sony Alpha 7 IV</field>
+        <field name="category">camera</field>
+        <field name="serial_number">LAB-CA-001</field>
+    </record>
+    <record id="equipment_vr" model="campus.equipment">
+        <field name="name">Meta Quest 3</field>
+        <field name="category">vr_headset</field>
+        <field name="serial_number">LAB-VR-001</field>
+    </record>
+
+    <!-- Loan requests -->
+    <record id="loan_alice_rpi" model="campus.equipment.loan">
+        <field name="equipment_id" ref="equipment_rpi"/>
+        <field name="requester_id" ref="user_alice"/>
+        <field name="date_from" eval="DateTime.today().strftime('%Y-%m-%d')"/>
+        <field name="date_to" eval="(DateTime.today() + relativedelta(days=14)).strftime('%Y-%m-%d')"/>
+        <field name="reason">IoT project for the embedded systems course.</field>
+    </record>
+    <record id="loan_alice_camera" model="campus.equipment.loan">
+        <field name="equipment_id" ref="equipment_camera"/>
+        <field name="requester_id" ref="user_alice"/>
+        <field name="date_from" eval="(DateTime.today() - relativedelta(days=20)).strftime('%Y-%m-%d')"/>
+        <field name="date_to" eval="(DateTime.today() - relativedelta(days=10)).strftime('%Y-%m-%d')"/>
+        <field name="reason">Video for the communication course.</field>
+        <field name="state">returned</field>
+    </record>
+    <record id="loan_charlie_laptop" model="campus.equipment.loan">
+        <field name="equipment_id" ref="equipment_laptop_1"/>
+        <field name="requester_id" ref="user_charlie"/>
+        <field name="date_from" eval="DateTime.today().strftime('%Y-%m-%d')"/>
+        <field name="date_to" eval="(DateTime.today() + relativedelta(days=7)).strftime('%Y-%m-%d')"/>
+        <field name="reason">My laptop is being repaired.</field>
+    </record>
+    <record id="loan_charlie_vr" model="campus.equipment.loan">
+        <field name="equipment_id" ref="equipment_vr"/>
+        <field name="requester_id" ref="user_charlie"/>
+        <field name="date_from" eval="(DateTime.today() - relativedelta(days=2)).strftime('%Y-%m-%d')"/>
+        <field name="date_to" eval="(DateTime.today() + relativedelta(days=5)).strftime('%Y-%m-%d')"/>
+        <field name="reason">Unity VR prototype for the game dev course.</field>
+        <field name="state">approved</field>
+    </record>
+</odoo>

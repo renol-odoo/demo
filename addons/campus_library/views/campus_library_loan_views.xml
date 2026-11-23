@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="campus_library_loan_view_list" model="ir.ui.view">
+        <field name="name">campus.library.loan.list</field>
+        <field name="model">campus.library.loan</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="is_late" decoration-muted="return_date">
+                <field name="book_id"/>
+                <field name="member_id"/>
+                <field name="loan_date"/>
+                <field name="due_date"/>
+                <field name="return_date"/>
+                <field name="is_late" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="campus_library_loan_view_form" model="ir.ui.view">
+        <field name="name">campus.library.loan.form</field>
+        <field name="model">campus.library.loan</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_return" string="Book Returned" type="object" class="btn-primary"
+                            invisible="return_date or not id"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Late" bg_color="text-bg-danger" invisible="not is_late"/>
+                    <group>
+                        <group>
+                            <field name="book_id"/>
+                            <field name="member_id"/>
+                        </group>
+                        <group>
+                            <field name="loan_date"/>
+                            <field name="due_date"/>
+                            <field name="return_date"/>
+                            <field name="is_late" invisible="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="campus_library_loan_view_search" model="ir.ui.view">
+        <field name="name">campus.library.loan.search</field>
+        <field name="model">campus.library.loan</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="book_id"/>
+                <field name="member_id"/>
+                <filter name="ongoing" string="Ongoing" domain="[('return_date', '=', False)]"/>
+                <filter name="late" string="Late" domain="[('is_late', '=', True)]"/>
+                <group>
+                    <filter name="group_by_member" string="Member" context="{'group_by': 'member_id'}"/>
+                    <filter name="group_by_due_date" string="Due Date" context="{'group_by': 'due_date:week'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="campus_library_loan_action" model="ir.actions.act_window">
+        <field name="name">Loans</field>
+        <field name="res_model">campus.library.loan</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_ongoing': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Register your first loan</p>
+        </field>
+    </record>
+</odoo>

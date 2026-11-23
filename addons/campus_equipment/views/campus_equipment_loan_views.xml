@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="campus_equipment_loan_view_list" model="ir.ui.view">
+        <field name="name">campus.equipment.loan.list</field>
+        <field name="model">campus.equipment.loan</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state in ('refused', 'returned')" decoration-info="state == 'requested'">
+                <field name="equipment_id"/>
+                <field name="requester_id" widget="many2one_avatar_user"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'requested'"
+                       decoration-success="state == 'approved'"
+                       decoration-danger="state == 'refused'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="campus_equipment_loan_view_form" model="ir.ui.view">
+        <field name="name">campus.equipment.loan.form</field>
+        <field name="model">campus.equipment.loan</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_approve" string="Approve" type="object" class="btn-primary"
+                            invisible="state != 'requested'" groups="campus_equipment.group_manager"/>
+                    <button name="action_refuse" string="Refuse" type="object"
+                            invisible="state != 'requested'" groups="campus_equipment.group_manager"/>
+                    <button name="action_return" string="Mark as Returned" type="object"
+                            invisible="state != 'approved'" groups="campus_equipment.group_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="requested,approved,returned"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="equipment_id" readonly="state != 'requested'"/>
+                            <field name="requester_id" widget="many2one_avatar_user" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="date_from" readonly="state != 'requested'"/>
+                            <field name="date_to" readonly="state != 'requested'"/>
+                        </group>
+                    </group>
+                    <field name="reason" placeholder="Why do you need this equipment?" readonly="state != 'requested'"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="campus_equipment_loan_view_search" model="ir.ui.view">
+        <field name="name">campus.equipment.loan.search</field>
+        <field name="model">campus.equipment.loan</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="equipment_id"/>
+                <field name="requester_id"/>
+                <filter name="my_requests" string="My Requests" domain="[('requester_id', '=', uid)]"/>
+                <filter name="to_review" string="To Review" domain="[('state', '=', 'requested')]"/>
+                <group>
+                    <filter name="group_by_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_by_requester" string="Requested by" context="{'group_by': 'requester_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="campus_equipment_loan_action" model="ir.actions.act_window">
+        <field name="name">Loan Requests</field>
+        <field name="res_model">campus.equipment.loan</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Request your first piece of equipment</p>
+            <p>Need a laptop, a camera or a Raspberry Pi for your project? Ask for it here.</p>
+        </field>
+    </record>
+</odoo>

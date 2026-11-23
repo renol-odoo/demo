@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="campus_event_view_list" model="ir.ui.view">
+        <field name="name">campus.event.list</field>
+        <field name="model">campus.event</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="date_begin"/>
+                <field name="location"/>
+                <field name="organizer_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="seats_max" optional="hide"/>
+                <field name="seats_reserved" optional="hide"/>
+                <field name="seats_available" widget="seats_badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="campus_event_view_form" model="ir.ui.view">
+        <field name="name">campus.event.form</field>
+        <field name="model">campus.event</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. Odoo Hackathon"/></h1>
+                    </div>
+                    <group>
+                        <group string="When &amp; Where">
+                            <field name="date_begin"/>
+                            <field name="location"/>
+                            <field name="organizer_id" widget="many2one_avatar_user"/>
+                        </group>
+                        <group string="Seats">
+                            <field name="seats_max"/>
+                            <field name="seats_reserved"/>
+                            <field name="seats_available" widget="seats_badge"/>
+                        </group>
+                    </group>
+                    <field name="description" placeholder="Describe your event..."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="campus_event_view_search" model="ir.ui.view">
+        <field name="name">campus.event.search</field>
+        <field name="model">campus.event</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="location"/>
+                <filter name="upcoming" string="Upcoming" domain="[('date_begin', '&gt;=', 'today')]"/>
+                <filter name="my_events" string="My Events" domain="[('organizer_id', '=', uid)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="campus_event_action" model="ir.actions.act_window">
+        <field name="name">Events</field>
+        <field name="res_model">campus.event</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first campus event</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_campus_event_root" name="Campus Events" sequence="55"/>
+    <menuitem id="menu_campus_event" name="Events" parent="menu_campus_event_root"
+              action="campus_event_action" sequence="10"/>
+</odoo>

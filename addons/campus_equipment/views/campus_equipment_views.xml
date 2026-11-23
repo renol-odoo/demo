@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="campus_equipment_view_list" model="ir.ui.view">
+        <field name="name">campus.equipment.list</field>
+        <field name="model">campus.equipment</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="category"/>
+                <field name="serial_number"/>
+                <field name="is_available" widget="boolean"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="campus_equipment_view_form" model="ir.ui.view">
+        <field name="name">campus.equipment.form</field>
+        <field name="model">campus.equipment</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Lent" bg_color="text-bg-warning" invisible="is_available"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. Raspberry Pi 5"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="category"/>
+                            <field name="serial_number"/>
+                        </group>
+                        <group>
+                            <field name="is_available"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="description" placeholder="Description..."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="campus_equipment_view_search" model="ir.ui.view">
+        <field name="name">campus.equipment.search</field>
+        <field name="model">campus.equipment</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="serial_number"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_by_category" string="Category" context="{'group_by': 'category'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="campus_equipment_action" model="ir.actions.act_window">
+        <field name="name">Equipment</field>
+        <field name="res_model">campus.equipment</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

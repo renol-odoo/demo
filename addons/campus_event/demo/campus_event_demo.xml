@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="event_hackathon" model="campus.event">
+        <field name="name">Odoo Hackathon</field>
+        <field name="date_begin" eval="(DateTime.today() + relativedelta(days=10, hours=9)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="location">Building A - Room 101</field>
+        <field name="seats_max">40</field>
+        <field name="seats_reserved">12</field>
+    </record>
+    <record id="event_job_fair" model="campus.event">
+        <field name="name">IT Job Fair</field>
+        <field name="date_begin" eval="(DateTime.today() + relativedelta(days=15, hours=13)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="location">Main Hall</field>
+        <field name="seats_max">200</field>
+        <field name="seats_reserved">200</field>
+    </record>
+    <record id="event_owl_workshop" model="campus.event">
+        <field name="name">Workshop: Build a web component with OWL</field>
+        <field name="date_begin" eval="(DateTime.today() + relativedelta(days=3, hours=14)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="location">Lab 3</field>
+        <field name="seats_max">20</field>
+        <field name="seats_reserved">17</field>
+    </record>
+    <record id="event_security_talk" model="campus.event">
+        <field name="name">Talk: Web application security 101</field>
+        <field name="date_begin" eval="(DateTime.today() + relativedelta(days=21, hours=18)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="location">Auditorium</field>
+        <field name="seats_max">120</field>
+        <field name="seats_reserved">35</field>
+    </record>
+</odoo>
