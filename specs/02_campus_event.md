@@ -2,7 +2,6 @@
 
 **Module**: `campus_event`
 **Product Owner**: Student Life, Product team
-**Version**: 1.0
 **Topic**: User interface, views, JavaScript
 
 ## 1. Context
@@ -58,15 +57,6 @@ or the reserved seats in the form, without saving or reloading the page.
    the arrows at the top right (pager), the badge shows the availability of the
    event I am now looking at.
 
-## 5. Demo data
-
-| Event | Capacity | Reserved | Expected badge |
-|-------|----------|----------|----------------|
-| Workshop: Build a web component with OWL | 20 | 17 | 🟠 Only 3 seats left! |
-| Odoo Hackathon | 40 | 12 | 🟢 28 seats available |
-| IT Job Fair | 200 | 200 | 🔴 Sold out |
-| Talk: Web application security 101 | 120 | 35 | 🟢 85 seats available |
-
 ---
 
 # 🎫 Ticket #W-102: "The seats badge lies to me"
@@ -99,8 +89,3 @@ or the reserved seats in the form, without saving or reloading the page.
    (expected: "Only 3 seats left!").
 4. Discard the changes, then click on the **next** arrow (top right) to go to
    *IT Job Fair*. The badge still shows "28 seats available" (expected: "Sold out").
-
-**Definition of done**
-* The acceptance criteria are met.
-* An automated test reproduces the problem (it fails before the fix, passes after).
-* A Pull Request has been reviewed.

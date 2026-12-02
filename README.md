@@ -68,19 +68,30 @@ campus_xxx/
 Your machine needs an **[Odoo Community](https://github.com/odoo/odoo)**
 checkout (`odoo/`) and a running **PostgreSQL**.
 
-You also need a **GitHub account** with an
-[SSH key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account).
-Give your GitHub username to the facilitator: you'll receive an invitation to
-collaborate on this repository (by e-mail, or at
-<https://github.com/renol-odoo/demo/invitations>). **Accept it**, otherwise you
-won't be able to push your branch.
+You also need a **GitHub account**. Give your GitHub username to the
+facilitator: you'll receive an invitation to collaborate on this repository (by
+e-mail, or at <https://github.com/renol-odoo/demo/invitations>). **Accept it**,
+otherwise you won't be able to push your branch.
 
 Then, clone **this repository** next to your Odoo checkout. Everyone
-pushes their branches to the same repository, like Odoo developers do:
+pushes their branches to the same repository, like Odoo developers do.
+Pick **one** way to authenticate with GitHub:
 
-```bash
-git clone git@github.com:renol-odoo/demo.git odoo-demo
-```
+* **HTTPS** (easiest if you have nothing set up): install the
+  [GitHub CLI](https://cli.github.com/), then log in once. It configures `git`
+  for you:
+
+  ```bash
+  gh auth login               # GitHub.com → HTTPS → Login with a web browser
+  git clone https://github.com/renol-odoo/demo.git odoo-demo
+  ```
+
+* **SSH** (if you already have an
+  [SSH key on GitHub](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account)):
+
+  ```bash
+  git clone git@github.com:renol-odoo/demo.git odoo-demo
+  ```
 
 Create a database with the workshop modules **and their demo data**:
 
@@ -181,8 +192,8 @@ git commit                  # use --amend to update your last commit
 git push -u origin <your-branch>
 ```
 
-You can push your own branches, but `master` is protected: the only way to
-change it is through a reviewed Pull Request.
+You can push your own branches, but `master` is protected: only the
+facilitator can merge into it, and only through a reviewed Pull Request.
 
 ### Step 8: Open the Pull Request
 On GitHub, open a PR from your branch against `master`. In the description,
@@ -210,8 +221,9 @@ git push --force-with-lease
 ```
 
 ### Step 10: Merge the Pull Request
-Once your PR has been **approved**, **you** merge it (at Odoo, a bot called the
-*mergebot* does it once the reviewer gives their approval):
+Developers don't merge their own PRs: at Odoo, a bot called the *mergebot*
+merges once a reviewer gives their approval. Here, the **facilitator** plays the
+mergebot. Once your PR has been **approved**:
 
 1. **Rebase on the latest `master`.** Other teams may have merged their work
    since you created your branch:
@@ -227,10 +239,10 @@ Once your PR has been **approved**, **you** merge it (at Odoo, a bot called the
    fixes. Is yours better, or does your test cover a case theirs doesn't? If
    not, close your PR with a comment linking theirs: duplicates happen in real
    life too!
-2. On the PR page, click **Rebase and merge**. Odoo keeps a linear history:
-   no merge commits.
-3. Delete your branch (GitHub proposes it right after the merge).
-4. Update your local `master` and check the merged fix is there:
+2. **Tell the facilitator your PR is ready.** They check it and merge it with
+   **Rebase and merge**: Odoo keeps a linear history, no merge commits. Your
+   branch is deleted automatically after the merge.
+3. Update your local `master` and check the merged fix is there:
 
    ```bash
    git switch master

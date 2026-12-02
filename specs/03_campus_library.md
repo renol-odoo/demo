@@ -2,7 +2,6 @@
 
 **Module**: `campus_library`
 **Product Owner**: Library, Product team
-**Version**: 1.0
 **Topic**: Backend, fields, business logic
 
 ## 1. Context
@@ -48,28 +47,6 @@ A loan is **late** if it has not been returned and its due date is in the past.
 Late loans are displayed in red in the list, and can be filtered with the
 *Late* filter.
 
-## 4. Acceptance criteria
-
-1. Given Emma is a *Student*, when I create a loan for her on 2 November, the due
-   date is 16 November.
-2. Given Prof. Martin is *Staff*, when I create a loan for her on 2 November, the
-   due date is 2 December.
-3. Given I am creating a new loan in the form, when I select the book and then the
-   member *Prof. Martin*, the due date displayed is loan date + 30 days, and it
-   is still correct after saving.
-4. Given a loan for Emma (Student), when I change its member to Prof. Martin
-   (Staff), the due date becomes loan date + 30 days.
-5. Given Lucas (Student) has an ongoing loan, when I change his type to *Staff*,
-   the due date of his loan becomes loan date + 30 days.
-
-## 5. Demo data
-
-| Member | Type | Ongoing loan |
-|--------|------|--------------|
-| Emma Peeters | Student | *Clean Code*, borrowed 3 days ago |
-| Lucas Dubois | Student | *SICP*, borrowed 20 days ago (late!) |
-| Prof. Sophie Martin | Staff | *Designing Data-Intensive Applications*, borrowed 20 days ago |
-
 ---
 
 # 🎫 Ticket #W-103: "Wrong due dates for staff members"
@@ -104,8 +81,3 @@ Late loans are displayed in red in the list, and can be filtered with the
 4. Go to *Library → Members*, open *Lucas Dubois*, set his type to *Staff* and save.
 5. In the *Loans* tab, the due date of *SICP* is unchanged (expected:
    loan date + 30 days).
-
-**Definition of done**
-* The acceptance criteria are met.
-* An automated test reproduces the problem (it fails before the fix, passes after).
-* A Pull Request has been reviewed.

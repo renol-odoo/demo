@@ -2,7 +2,6 @@
 
 **Module**: `campus_equipment`
 **Product Owner**: Campus IT, Product team
-**Version**: 1.0
 **Topic**: Security, user groups, access rights
 
 ## 1. Context
@@ -64,29 +63,6 @@ contain personal information).
 `Requested → Approved → Returned`, or `Requested → Refused`.
 A piece of equipment cannot be approved for two loans at the same time.
 
-## 5. Acceptance criteria
-
-1. Given Alice and Charlie are Lab Users, when Alice opens *Lab Equipment →
-   Loan Requests*, she sees **her** requests only, never Charlie's.
-2. Given Alice is a Lab User, when she creates a new request, she can save it
-   and it is created in her name.
-3. Given Bob is a Lab Manager, when he opens *Loan Requests*, he sees the
-   requests of **all** students (Alice's and Charlie's).
-4. Given Bob is a Lab Manager, he can approve Charlie's request.
-5. Given Alice is a Lab User, she does not see the *Approve* / *Refuse* buttons,
-   and cannot approve a request in any other way.
-
-## 6. Demo data
-
-| Login | Password | Role |
-|-------|----------|------|
-| `alice` | `alice` | Lab User |
-| `charlie` | `charlie` | Lab User |
-| `bob` | `bob` | Lab Manager |
-| `admin` | `admin` | Lab Manager (and system administrator) |
-
-Alice and Charlie each have 2 loan requests.
-
 ---
 
 # 🎫 Ticket #W-101: "Nobody can work with the Lab Equipment app"
@@ -118,10 +94,3 @@ Alice and Charlie each have 2 loan requests.
 2. Go to *Lab Equipment → Loan Requests*. The list is empty.
 3. Log out, log in as `alice` / `alice`.
 4. Go to *Lab Equipment → Loan Requests*. An access error is displayed.
-
-**Expected:** see the acceptance criteria above.
-
-**Definition of done**
-* The access matrix (§ 4.1) is respected.
-* An automated test covers the acceptance criteria that were broken.
-* A Pull Request has been reviewed.
