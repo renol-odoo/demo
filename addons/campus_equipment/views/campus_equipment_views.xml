@@ -18,6 +18,10 @@
         <field name="model">campus.equipment</field>
         <field name="arch" type="xml">
             <form>
+                <header>
+                    <button name="action_request_loan" string="Request a Loan" type="object"
+                            class="btn-primary" invisible="not is_available"/>
+                </header>
                 <sheet>
                     <widget name="web_ribbon" title="Lent" bg_color="text-bg-warning" invisible="is_available"/>
                     <div class="oe_title">

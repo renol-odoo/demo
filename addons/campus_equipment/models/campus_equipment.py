@@ -1,3 +1,5 @@
+from datetime import timedelta
+
 from odoo import api, fields, models
 
 
@@ -35,3 +37,19 @@ class CampusEquipment(models.Model):
             equipment.is_available = not any(
                 loan.state == 'approved' for loan in equipment.sudo().loan_ids
             )
+
+    def action_request_loan(self):
+        """ Create a loan request for the current user, and open it. """
+        self.ensure_one()
+        date_from = fields.Date.context_today(self)
+        loan = self.env['campus.equipment.loan'].create({
+            'equipment_id': self.id,
+            'date_from': date_from,
+            'date_to': date_from + timedelta(days=7),
+        })
+        return {
+            'type': 'ir.actions.act_window',
+            'res_model': 'campus.equipment.loan',
+            'res_id': loan.id,
+            'views': [(False, 'form')],
+        }

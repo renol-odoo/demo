@@ -29,6 +29,12 @@ class TestCampusEquipmentLoan(TransactionCase):
             **values,
         })
 
+    def test_student_cannot_approve_request(self):
+        loan = self._create_loan(self.student)
+        with self.assertRaises(AccessError):
+            loan.with_user(self.student).action_approve()
+        self.assertEqual(loan.state, 'requested')
+
     def test_approved_loan_makes_equipment_unavailable(self):
         loan = self._create_loan(self.lab_manager)
         self.assertTrue(self.raspberry.is_available)
@@ -37,12 +43,6 @@ class TestCampusEquipmentLoan(TransactionCase):
 
         self.assertEqual(loan.state, 'approved')
         self.assertFalse(self.raspberry.is_available)
-
-    def test_student_cannot_approve_request(self):
-        loan = self._create_loan(self.student)
-        with self.assertRaises(AccessError):
-            loan.with_user(self.student).action_approve()
-        self.assertEqual(loan.state, 'requested')
 
     @mute_logger('odoo.sql_db')
     def test_end_date_before_start_date(self):

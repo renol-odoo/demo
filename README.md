@@ -8,7 +8,8 @@ review.
 You don't need to know Odoo beforehand. You do need to read code, search, and
 reason about it, which you already know how to do.
 
-**Duration:** 60 to 90 minutes. **Odoo version:** 20.0 Community.
+**Duration:** 60 to 90 minutes. **Odoo version:** Community, `master` branch
+(the development version).
 
 ---
 
@@ -128,13 +129,17 @@ Reproduce it **in the UI**, following the steps of the ticket. A bug you cannot
 reproduce is a bug you cannot fix (or prove fixed).
 
 ### Step 3: Create a branch
-Never work on the main branch:
+Never work directly on `master`:
 
 ```bash
 git switch -c master-<target_module>-<short_description>-<your-initials>
 ```
 
-To keep things simple, we'll target the “master” branch for our fix. In reality, it should have been implemented on the oldest buggy version while adhering to the “stable” policy, and then forward ported to the newer versions and adapted as needed.
+The tickets were reported by customers running the stable version **20.0**. To
+keep things simple, we reproduce and fix them on `master`. In reality, the fix
+would be made on the oldest supported version that has the bug (20.0 here),
+following the "stable" policy, and then forward-ported to the newer versions
+(and adapted where needed).
 
 
 ### Step 4: Find the root cause
@@ -173,7 +178,7 @@ Make the **smallest** change that fixes the root cause. Run your test again:
 it must now pass, and all the other tests too. Check the UI again.
 
 ### Step 7: Commit
-Odoo uses a [commit message convention](https://www.odoo.com/documentation/20.0/contributing/development/git_guidelines.html):
+Odoo uses a [commit message convention](https://www.odoo.com/documentation/master/contributing/development/git_guidelines.html):
 
 ```
 [FIX] <module_name>: <short summary>
@@ -256,7 +261,7 @@ mergebot. Once your PR has been **approved**:
 
 ## 5. Useful references
 
-* Odoo developer documentation: <https://www.odoo.com/documentation/20.0/developer.html>
+* Odoo developer documentation: <https://www.odoo.com/documentation/master/developer.html>
 * The Odoo source code is the best documentation. Look at how the standard
   modules do it (`odoo/addons/*` and `odoo/odoo/addons/base`), e.g.:
   * groups & access rights: `addons/hr_attendance/security/`

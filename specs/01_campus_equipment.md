@@ -80,8 +80,9 @@ A piece of equipment cannot be approved for two loans at the same time.
 > * When I log in and go to **Lab Equipment → Loan Requests**, the list is
 >   **empty**. Yet I know Alice and Charlie made requests (they told me), so I
 >   can't approve anything. Same thing with the `admin` account.
-> * Alice told me that when **she** clicks on *Loan Requests*, she gets an
->   **error message** and can't see or create anything.
+> * Alice told me that when **she** opens a piece of equipment and clicks
+>   **Request a Loan**, she gets an **"Access Error"** message, so she can't
+>   request anything. She also says there is no *Loan Requests* menu for her.
 >
 > Can you have a look ASAP? Students need their equipment for their projects
 > this week.
@@ -93,4 +94,6 @@ A piece of equipment cannot be approved for two loans at the same time.
 1. Log in as `bob` / `bob`.
 2. Go to *Lab Equipment → Loan Requests*. The list is empty.
 3. Log out, log in as `alice` / `alice`.
-4. Go to *Lab Equipment → Loan Requests*. An access error is displayed.
+4. Go to *Lab Equipment → Equipment*, open *Raspberry Pi 5 kit* (or any
+   available equipment) and click **Request a Loan**. An access error is
+   displayed.

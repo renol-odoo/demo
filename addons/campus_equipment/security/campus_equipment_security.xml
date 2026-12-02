@@ -1,11 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!--
+        Security in Odoo is split in two files, loaded in this order (see __manifest__.py):
+
+        1. this file: the user GROUPS (who is who);
+        2. ir.access.csv: the ACCESS lines (what each group can do on each model,
+           and on which records).
+
+        In the UI (developer mode, ?debug=1):
+        * groups: Settings → Users & Companies → Groups (or the "Lab Equipment"
+          section on a user form);
+        * access lines: Settings → Technical → Security → Access Rights.
+
+        ir.access.csv cannot contain comments, so here are its columns:
+        * id:          external identifier of the line (like the "id" of an XML record);
+        * name:        a human description;
+        * model_id:    the model the line is about (e.g. campus.equipment.loan);
+        * group_id/id: the group the line is about (external id of a res.groups);
+        * operation:   letters among r (read), c (create), u (update/write), d (delete);
+        * domain:      optional, which records the line is about, e.g.
+                       [('requester_id', '=', user.id)] = "the records whose requester
+                       is the current user". Empty means all the records.
+    -->
+
+    <!-- A "privilege" groups related groups together: it becomes the
+         "Lab Equipment" section on the user form. -->
     <record id="res_groups_privilege_campus_equipment" model="res.groups.privilege">
         <field name="name">Lab Equipment</field>
         <field name="sequence">50</field>
         <field name="category_id" ref="base.module_category_services"/>
     </record>
 
+    <!-- Students. implied_ids: every Lab User is also an internal user
+         (base.group_user), i.e. they can log in to the backend. -->
     <record id="group_user" model="res.groups">
         <field name="name">Lab User</field>
         <field name="sequence">10</field>
@@ -14,6 +41,9 @@
         <field name="comment">Can request lab equipment and follow their own requests.</field>
     </record>
 
+    <!-- Lab team. implied_ids: every Lab Manager is also a Lab User, so they get
+         everything the Lab User group gets, plus their own access lines.
+         user_ids: the admin accounts are made Lab Managers at installation. -->
     <record id="group_manager" model="res.groups">
         <field name="name">Lab Manager</field>
         <field name="sequence">20</field>
