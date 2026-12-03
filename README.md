@@ -209,6 +209,28 @@ link the ticket and explain:
 * **Fix**: what you changed and why this is the right place;
 * **Tests**: what your test checks.
 
+**Continuous integration.** Like Odoo's [runbot](https://runbot.odoo.com),
+GitHub Actions builds every push to your PR (see the *Checks* tab):
+
+* **`ci/runbot`**: installs the 3 modules with demo data on a fresh database
+  (Odoo Community `master`), and runs their Python and JavaScript tests. Any
+  `ERROR` in the log makes the build red. The full log is available as an
+  artifact of the run.
+* **`ci/style`**: checks the Python code style with [ruff](https://docs.astral.sh/ruff/)
+  and Odoo's rules (whitespace, blank lines, imports, ...), and that each
+  commit message follows `[TAG] module: summary`. To check the style locally,
+  from this repository: `pip install ruff`, then `ruff check addons`
+  (add `--fix` to fix most issues automatically).
+* **`runbot/ui (live 1h)`**: once `ci/runbot` is green, the Odoo of your PR is
+  served online for 1 hour, and a comment in the PR gives its link. Reviewers
+  can check the fix in the UI without setting anything up. Log in with any
+  user (`admin`, `alice`, `bob`, ...) and the password given by the
+  facilitator. The live build stops on the next push, or when the PR is closed.
+
+Both must be green before your PR can be merged. Red? Open the failing job,
+read the log, fix, then `git commit --amend` and `git push --force-with-lease`:
+a new build starts, and the previous one is cancelled.
+
 ### Step 9: Code review
 Review the PR of another team, and answer the comments on yours. Typical
 questions a reviewer asks:

@@ -1,0 +1,51 @@
+name: Set up Odoo
+description: >
+  Check out Odoo Community next to this repository (in odoo/), install its
+  dependencies, and create the "odoo" PostgreSQL role in the service container
+  (Odoo refuses to connect as a superuser).
+
+inputs:
+  odoo-repository:
+    description: Odoo Community repository to check out
+    required: true
+  odoo-ref:
+    description: Branch, tag or commit of Odoo Community
+    required: true
+  postgres-container:
+    description: Id of the PostgreSQL service container (job.services.postgres.id)
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Checkout Odoo Community (${{ inputs.odoo-repository }}@${{ inputs.odoo-ref }})
+      uses: actions/checkout@v7
+      with:
+        repository: ${{ inputs.odoo-repository }}
+        ref: ${{ inputs.odoo-ref }}
+        path: odoo
+        fetch-depth: 1
+
+    - name: Set up Python
+      uses: actions/setup-python@v7
+      with:
+        python-version: "3.12"
+        cache: pip
+        cache-dependency-path: odoo/requirements.txt
+
+    - name: Install system dependencies
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends \
+          libpq-dev libldap2-dev libsasl2-dev
+
+    - name: Install Python dependencies
+      shell: bash
+      run: pip install -r odoo/requirements.txt websocket-client
+
+    - name: Create the odoo database role
+      shell: bash
+      run: |
+        docker exec ${{ inputs.postgres-container }} psql -U postgres -v ON_ERROR_STOP=1 \
+          -c "CREATE ROLE odoo WITH LOGIN PASSWORD 'odoo' NOSUPERUSER CREATEDB"
