@@ -1,0 +1,9 @@
+# Python lint rules checked by ci/style: whitespace, blank lines, imports, ...
+# Extends the configuration of Odoo Community, which runbot uses. Odoo must be
+# checked out next to this repository (see README). Run: ruff check addons
+extend = "../odoo/ruff.toml"
+
+[lint.extend-per-file-ignores]
+# Odoo convention: one "from . import x" per line in __init__.py, in the
+# module load order. Don't let isort merge or reorder them.
+"**/__init__.py" = ["I001"]
