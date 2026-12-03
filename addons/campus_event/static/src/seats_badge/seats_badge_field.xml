@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
 
+    <!--
+        QWeb template of the SeatsBadgeField component (static template = "..." in
+        the JS). "this" is the component instance, so this.badge is the "badge"
+        of the component.
+        * t-attf-class: an attribute with {{ expressions }} inside, here the
+          Bootstrap class of the color (text-bg-success, text-bg-warning...);
+        * t-out: the text content of the element (escaped).
+    -->
     <t t-name="campus_event.SeatsBadgeField">
         <span t-attf-class="o_seats_badge badge rounded-pill text-bg-{{ this.badge.color }}" t-out="this.badge.label"/>
     </t>
