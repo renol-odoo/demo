@@ -16,13 +16,14 @@ reason about it, which you already know how to do.
 ## 1. The challenges
 
 This repository contains 3 small Odoo modules, used by a fictional campus.
-Each one has **one bug**. Pick **one** challenge based on your preferences:
+Each one has **one bug**. Pick **one** challenge based on your preferences
+(sorted from the easiest to the hardest):
 
-| # | Topic | Module | Spec |
-|---|-------|--------|---------------|
-| 1 | Security, user groups & access rights | `campus_equipment` | [specs/01_campus_equipment.md](specs/01_campus_equipment.md) |
-| 2 | User interface, views & JavaScript | `campus_event` | [specs/02_campus_event.md](specs/02_campus_event.md) |
-| 3 | Backend, fields & business logic | `campus_library` | [specs/03_campus_library.md](specs/03_campus_library.md) |
+| # | Topic | Module | Spec | Difficulty |
+|---|------------|-------|--------|------|
+| 3 | Backend, fields & business logic | `campus_library` | [specs/03_campus_library.md](specs/03_campus_library.md) | ⭐ |
+| 1 | Security, user groups & access rights | `campus_equipment` | [specs/01_campus_equipment.md](specs/01_campus_equipment.md) | ⭐⭐ |
+| 2 | User interface, views & JavaScript | `campus_event` | [specs/02_campus_event.md](specs/02_campus_event.md) | ⭐⭐⭐ |
 
 Each spec has two parts:
 * the **functional specification** written by the Product Owner: how the feature

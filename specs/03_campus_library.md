@@ -62,11 +62,13 @@ Late loans are displayed in red in the list, and can be filtered with the
 > Several teachers complained that they received a reminder for a "late" book
 > after only two weeks, while they are entitled to 30 days.
 >
-> I checked: the loans that were imported when we started using the app have the
-> correct due date, but **all the loans I create myself for staff members get a
-> 14-day due date**, as if they were students.
+> I checked, and it happens when I **correct the member of a loan**: I often
+> register a loan for the wrong person and fix it afterwards. When I change the
+> member to a teacher and save, the due date stays at 14 days, as if they were
+> a student. Also, while I'm creating a loan for a teacher, the form shows a
+> 14-day due date (it becomes correct once I save, which is confusing).
 >
-> Also, Lucas just started working as a teaching assistant, so I changed his
+> And Lucas just started working as a teaching assistant, so I changed his
 > type to *Staff*, but the due date of his current loan didn't change either.
 >
 > Thanks for your help,
@@ -74,10 +76,11 @@ Late loans are displayed in red in the list, and can be filtered with the
 
 **Steps to reproduce**
 1. Log in as `admin`, go to *Library → Loans*, click **New**.
-2. Select the book *SQL Performance Explained*, then the member *Prof. Sophie
-   Martin* (Staff).
-3. The due date is *today + 14 days* (expected: *today + 30 days*). Save: the
-   due date is still wrong.
+2. Select the book *SQL Performance Explained* and the member *Emma Peeters*
+   (Student). The due date is *today + 14 days*: correct. Save.
+3. Change the member to *Prof. Sophie Martin* (Staff) and save. The due date is
+   still *today + 14 days* (expected: *today + 30 days*), even after reloading
+   the page.
 4. Go to *Library → Members*, open *Lucas Dubois*, set his type to *Staff* and save.
 5. In the *Loans* tab, the due date of *SICP* is unchanged (expected:
    loan date + 30 days).
