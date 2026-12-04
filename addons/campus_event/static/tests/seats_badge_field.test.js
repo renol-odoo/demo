@@ -55,6 +55,7 @@ test("seats badge in list view", async () => {
     await mountView({
         resModel: "campus.event",
         type: "list",
+        resIds: [1, 2, 3],
         arch: `
             <list>
                 <field name="name"/>
