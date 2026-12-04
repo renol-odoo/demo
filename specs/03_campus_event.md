@@ -59,7 +59,7 @@ or the reserved seats in the form, without saving or reloading the page.
 
 ---
 
-# 🎫 Ticket #W-102: "The seats badge lies to me"
+# 🎫 Ticket #W-103: "The seats badge lies to me"
 
 | | |
 |---|---|

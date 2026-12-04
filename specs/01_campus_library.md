@@ -49,7 +49,7 @@ Late loans are displayed in red in the list, and can be filtered with the
 
 ---
 
-# 🎫 Ticket #W-103: "Wrong due dates for staff members"
+# 🎫 Ticket #W-101: "Wrong due dates for staff members"
 
 | | |
 |---|---|

@@ -21,9 +21,9 @@ Each one has **one bug**. Pick **one** challenge based on your preferences
 
 | Topic | Module | Spec | Difficulty |
 |------------|-------|--------|------|
-| Backend, fields & business logic | `campus_library` | [specs/03_campus_library.md](specs/03_campus_library.md) | ⭐ |
-| Security, user groups & access rights | `campus_equipment` | [specs/01_campus_equipment.md](specs/01_campus_equipment.md) | ⭐⭐ |
-| User interface, views & JavaScript | `campus_event` | [specs/02_campus_event.md](specs/02_campus_event.md) | ⭐⭐⭐ |
+| Backend, fields & business logic | `campus_library` | [specs/01_campus_library.md](specs/01_campus_library.md) | ⭐ |
+| Security, user groups & access rights | `campus_equipment` | [specs/02_campus_equipment.md](specs/02_campus_equipment.md) | ⭐⭐ |
+| User interface, views & JavaScript | `campus_event` | [specs/03_campus_event.md](specs/03_campus_event.md) | ⭐⭐⭐ |
 
 Each spec has two parts:
 * the **functional specification** written by the Product Owner: how the feature

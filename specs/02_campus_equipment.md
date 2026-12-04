@@ -65,7 +65,7 @@ A piece of equipment cannot be approved for two loans at the same time.
 
 ---
 
-# 🎫 Ticket #W-101: "Nobody can work with the Lab Equipment app"
+# 🎫 Ticket #W-102: "Nobody can work with the Lab Equipment app"
 
 | | |
 |---|---|
