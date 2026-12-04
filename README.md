@@ -32,7 +32,7 @@ Each spec has two parts:
 
 > You are done when (1) the behavior described in the spec works in the UI,
 > (2) an automated test fails without your fix and passes with it, and (3) your
-> PR has been reviewed.
+> PR has been approved by a Product Owner and a code reviewer.
 
 ---
 
@@ -221,25 +221,34 @@ GitHub Actions builds every push to your PR (see the *Checks* tab):
   commit message follows `[TAG] module: summary`. To check the style locally,
   from this repository: `pip install ruff`, then `ruff check addons`
   (add `--fix` to fix most issues automatically).
-* **`runbot/ui (live 1h)`**: once `ci/runbot` is green, the Odoo of your PR is
-  served online for 1 hour, and a comment in the PR gives its link. Reviewers
-  can check the fix in the UI without setting anything up. Log in with any
-  user (`admin`, `alice`, `bob`, ...) and the password given by the
-  facilitator. The live build stops on the next push, or when the PR is closed.
+* **`runbot/ui (live 20 min)`**, on demand: add the **`live`** label to the PR
+  (*Labels* in the right column) and the Odoo of the PR is served online for
+  20 minutes; a comment in the PR gives its link. Reviewers can check the fix in
+  the UI without setting anything up. Log in with any user (`admin`, `alice`,
+  `bob`, ...) and the password given by the facilitator. The live build stops
+  on the next push, or when the PR is closed, and then removes the label: add
+  it again to get a new one.
 
-Both must be green before your PR can be merged. Red? Open the failing job,
+`ci/runbot` and `ci/style` must be green before your PR can be merged. Red? Open the failing job,
 read the log, fix, then `git commit --amend` and `git push --force-with-lease`:
 a new build starts, and the previous one is cancelled.
 
 ### Step 9: Code review
-Review the PR of another team, and answer the comments on yours. Typical
-questions a reviewer asks:
-* Does the test fail without the fix? (Did *you* check it?)
-* Is this the root cause or a workaround?
-* Could the fix break something else?
-* Is the commit message clear for someone who reads it in 2 years?
+Every PR needs **2 approvals**, from 2 different people with 2 different roles.
+Review the PRs of other teams, playing one role on each, and answer the comments
+on yours:
 
-When the PR is good, the reviewer **approves** it (*Files changed → Review
+* **Product Owner** (functional review): does the fix do what the spec and the
+  ticket ask? Add the `live` label to the PR, wait for the link, and follow the
+  ticket's steps in the live Odoo. Check the acceptance criteria of the spec.
+* **Code reviewer** (technical review): read the diff. Typical questions:
+  * Does the test fail without the fix? (Did *you* check it?)
+  * Is this the root cause or a workaround?
+  * Could the fix break something else?
+  * Is the commit message clear for someone who reads it in 2 years?
+
+Say which role you play in your review comment. When the PR is good, the
+reviewer **approves** it (*Files changed → Review
 changes → Approve*). If changes are needed, the reviewer picks *Request changes*,
 and the author pushes a new version of the commit:
 
@@ -250,8 +259,8 @@ git push --force-with-lease
 
 ### Step 10: Merge the Pull Request
 Developers don't merge their own PRs: at Odoo, a bot called the *mergebot*
-merges once a reviewer gives their approval. Here, the **facilitator** plays the
-mergebot. Once your PR has been **approved**:
+merges once the reviewers give their approval. Here, the **facilitator** plays the
+mergebot. Once your PR has been **approved** by the Product Owner and the code reviewer:
 
 1. **Rebase on the latest `master`.** Other teams may have merged their work
    since you created your branch:

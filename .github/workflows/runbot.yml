@@ -1,20 +1,17 @@
 # Mimics Odoo's runbot: on every PR push, install the workshop modules on a
 # fresh database (with demo data) against Odoo Community, and run their Python
 # and JavaScript (Hoot) tests. Any ERROR/CRITICAL log line fails the build.
-# When the build is green, a live Odoo is served for 1 hour (link in the PR).
+# The live Odoo of a PR (runbot's "connect" button) is in runbot-ui.yml.
 name: runbot
 
 on:
   pull_request:
     branches: [master]
-    # "closed": only to cancel the live build of the PR (see concurrency)
-    types: [opened, synchronize, reopened, closed]
   push:
     branches: [master]
   workflow_dispatch:
 
-# Like runbot: a new push on a branch (or closing the PR) kills the previous
-# build, including its live Odoo.
+# Like runbot: a new push on a branch kills the previous build.
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
@@ -31,7 +28,6 @@ env:
 jobs:
   ci-runbot:
     name: ci/runbot
-    if: github.event.action != 'closed'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
 
@@ -90,7 +86,7 @@ jobs:
 
   ci-style:
     name: ci/style
-    if: github.event_name == 'pull_request' && github.event.action != 'closed'
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
@@ -140,161 +136,3 @@ jobs:
             fi
           done
           exit $status
-
-  # Like runbot's "connect" button: once the build is green, serve the PR's
-  # Odoo through a public Cloudflare quick tunnel, and post the link in the PR.
-  # All users (admin, alice, bob, ...) get the RUNBOT_UI_PASSWORD secret as
-  # password: the repository is public, so never post it in the PR or logs.
-  ci-ui:
-    name: runbot/ui (live 1h)
-    needs: ci-runbot
-    if: github.event_name == 'pull_request' && github.event.action != 'closed'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 75
-    permissions:
-      contents: read
-      pull-requests: write
-    env:
-      UI_MINUTES: 60
-      CLOUDFLARED_VERSION: "2026.11.2"
-      GH_TOKEN: ${{ github.token }}
-      PR: ${{ github.event.pull_request.number }}
-      SHA: ${{ github.event.pull_request.head.sha }}
-
-    services:
-      postgres:
-        image: postgres:16
-        env:
-          POSTGRES_PASSWORD: postgres
-        ports: ["5432:5432"]
-        options: >-
-          --health-cmd pg_isready
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 10
-
-    steps:
-      - name: Check the RUNBOT_UI_PASSWORD secret
-        env:
-          UI_PASSWORD: ${{ secrets.RUNBOT_UI_PASSWORD }}
-        run: |
-          if [ -z "$UI_PASSWORD" ]; then
-            echo "::error::Set the RUNBOT_UI_PASSWORD repository secret (Settings > Secrets and variables > Actions)"
-            exit 1
-          fi
-
-      - name: Checkout workshop addons
-        uses: actions/checkout@v7
-        with:
-          path: demo
-
-      - uses: ./demo/.github/actions/setup-odoo
-        with:
-          odoo-repository: ${{ env.ODOO_REPOSITORY }}
-          odoo-ref: ${{ env.ODOO_REF }}
-          postgres-container: ${{ job.services.postgres.id }}
-
-      - name: Install modules with demo data
-        working-directory: odoo
-        run: ./odoo-bin $ODOO_ARGS -i "$MODULES" --with-demo --stop-after-init --log-level=warn
-
-      - name: Set the password of all users
-        working-directory: odoo
-        env:
-          UI_PASSWORD: ${{ secrets.RUNBOT_UI_PASSWORD }}
-        run: |
-          ./odoo-bin shell $ODOO_ARGS --log-level=warn <<'EOF'
-          import os
-          users = env['res.users'].search([('share', '=', False)])
-          users.password = os.environ['UI_PASSWORD']
-          env.cr.commit()
-          print("Users:", ", ".join(sorted(users.mapped('login'))))
-          EOF
-
-      - name: Start Odoo
-        working-directory: odoo
-        run: |
-          # no database manager: nobody can create, drop or download databases
-          nohup ./odoo-bin $ODOO_ARGS --db-filter='^runbot$' --no-database-list \
-            --proxy-mode --http-port=8069 --log-level=warn > ../odoo-ui.log 2>&1 &
-          for i in $(seq 60); do
-            curl -sf -o /dev/null http://localhost:8069/web/login && exit 0
-            sleep 2
-          done
-          cat ../odoo-ui.log; exit 1
-
-      - name: Open a Cloudflare quick tunnel
-        id: tunnel
-        run: |
-          curl -sSfL -o cloudflared \
-            "https://github.com/cloudflare/cloudflared/releases/download/${CLOUDFLARED_VERSION}/cloudflared-linux-amd64"
-          chmod +x cloudflared
-          # Quick tunnels (no Cloudflare account) are rate-limited per IP, and
-          # GitHub runners share their IPs: retry when the request is refused.
-          url=""
-          for attempt in 1 2 3 4 5 6; do
-            nohup ./cloudflared tunnel --no-autoupdate --url http://localhost:8069 > cloudflared.log 2>&1 &
-            pid=$!
-            # wait until the tunnel is registered on Cloudflare's side
-            for i in $(seq 60); do
-              grep -q "Registered tunnel connection" cloudflared.log && break
-              kill -0 $pid 2>/dev/null || break   # cloudflared exited (e.g. 429)
-              sleep 2
-            done
-            if grep -q "Registered tunnel connection" cloudflared.log; then
-              url=$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' cloudflared.log | head -1)
-              break
-            fi
-            kill $pid 2>/dev/null || true
-            grep -E "failed|ERR" cloudflared.log || tail -5 cloudflared.log
-            wait_s=$((attempt * 30))
-            echo "Attempt $attempt failed, retrying in ${wait_s}s"; sleep $wait_s
-          done
-          if [ -z "$url" ]; then
-            echo "::error::Could not open a Cloudflare quick tunnel (rate-limited?). Re-run this job later."
-            exit 1
-          fi
-          # Check the public URL. Resolve it with DNS over HTTPS: the runner's
-          # own resolver may have cached the name as non-existent.
-          for i in $(seq 20); do
-            code=$(curl -s -o /dev/null -w '%{http_code}' --doh-url https://1.1.1.1/dns-query "$url/web/login" || true)
-            [ "$code" = 200 ] && break
-            echo "waiting for $url (HTTP $code)"; sleep 3
-          done
-          [ "$code" = 200 ] || echo "::warning::$url did not answer from the runner (HTTP $code), it may take a minute to be reachable"
-          echo "url=$url" >> "$GITHUB_OUTPUT"
-          echo "Odoo is live at $url" | tee -a "$GITHUB_STEP_SUMMARY"
-
-      - name: Post the link in the PR
-        id: comment
-        env:
-          URL: ${{ steps.tunnel.outputs.url }}
-        run: |
-          until=$(date -u -d "+${UI_MINUTES} minutes" '+%H:%M UTC')
-          body="### 🟢 Live Odoo for ${SHA:0:7}
-
-          **${URL}/odoo**
-
-          Database built from this commit with demo data. Log in as \`admin\`, \`alice\`, \`bob\`, \`charlie\` or \`demo\`, with the password given by the facilitator.
-
-          Available until **${until}**, or until the next push on this branch."
-          id=$(gh api "repos/${GITHUB_REPOSITORY}/issues/${PR}/comments" -f body="$body" --jq .id)
-          echo "id=$id" >> "$GITHUB_OUTPUT"
-
-      - name: Keep Odoo alive for ${{ env.UI_MINUTES }} minutes
-        run: |
-          end=$(( $(date +%s) + UI_MINUTES * 60 ))
-          while [ "$(date +%s)" -lt "$end" ]; do
-            if ! curl -sf -o /dev/null http://localhost:8069/web/login; then
-              echo "::error::Odoo stopped responding"; tail -50 odoo-ui.log; exit 1
-            fi
-            sleep 60
-          done
-
-      - name: Mark the link as expired
-        if: always() && steps.comment.outputs.id
-        run: |
-          body="### ⚪ Live Odoo for ${SHA:0:7}: stopped
-
-          This live build has stopped (expired, new push, or PR closed). Re-run the *runbot/ui* job of the [workflow run](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}) to get a new one."
-          gh api -X PATCH "repos/${GITHUB_REPOSITORY}/issues/comments/${{ steps.comment.outputs.id }}" -f body="$body" > /dev/null
