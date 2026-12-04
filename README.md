@@ -19,11 +19,11 @@ This repository contains 3 small Odoo modules, used by a fictional campus.
 Each one has **one bug**. Pick **one** challenge based on your preferences
 (sorted from the easiest to the hardest):
 
-| # | Topic | Module | Spec | Difficulty |
-|---|------------|-------|--------|------|
-| 3 | Backend, fields & business logic | `campus_library` | [specs/03_campus_library.md](specs/03_campus_library.md) | ⭐ |
-| 1 | Security, user groups & access rights | `campus_equipment` | [specs/01_campus_equipment.md](specs/01_campus_equipment.md) | ⭐⭐ |
-| 2 | User interface, views & JavaScript | `campus_event` | [specs/02_campus_event.md](specs/02_campus_event.md) | ⭐⭐⭐ |
+| Topic | Module | Spec | Difficulty |
+|------------|-------|--------|------|
+| Backend, fields & business logic | `campus_library` | [specs/03_campus_library.md](specs/03_campus_library.md) | ⭐ |
+| Security, user groups & access rights | `campus_equipment` | [specs/01_campus_equipment.md](specs/01_campus_equipment.md) | ⭐⭐ |
+| User interface, views & JavaScript | `campus_event` | [specs/02_campus_event.md](specs/02_campus_event.md) | ⭐⭐⭐ |
 
 Each spec has two parts:
 * the **functional specification** written by the Product Owner: how the feature
@@ -85,14 +85,14 @@ Pick **one** way to authenticate with GitHub:
 
   ```bash
   gh auth login               # GitHub.com → HTTPS → Login with a web browser
-  git clone https://github.com/renol-odoo/demo.git odoo-demo
+  git clone https://github.com/renol-odoo/demo.git
   ```
 
 * **SSH** (if you already have an
   [SSH key on GitHub](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account)):
 
   ```bash
-  git clone git@github.com:renol-odoo/demo.git odoo-demo
+  git clone git@github.com:renol-odoo/demo.git
   ```
 
 Create a database with the workshop modules **and their demo data**:
@@ -100,7 +100,7 @@ Create a database with the workshop modules **and their demo data**:
 ```bash
 cd odoo
 git switch master
-./odoo-bin --addons-path=addons,../odoo-demo/addons \
+./odoo-bin --addons-path=addons,../demo/addons \
            -d demo -i base,web --with-demo --dev=all
 ```
 
@@ -160,11 +160,11 @@ Run the tests of your module:
 
 ```bash
 # Python tests (+ the module's JS tests) of one module
-./odoo-bin --addons-path=addons,../odoo-demo/addons -d demo \
+./odoo-bin --addons-path=addons,../demo/addons -d demo \
            --test-tags=/campus_library --stop-after-init
 
 # if you changed Python fields, XML or CSV files, add "-u <module>" to update the module first
-./odoo-bin --addons-path=addons,../odoo-demo/addons -d demo \
+./odoo-bin --addons-path=addons,../demo/addons -d demo \
            -u campus_library --test-tags=/campus_library --stop-after-init
 ```
 

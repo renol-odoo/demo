@@ -6,7 +6,7 @@
 // * in your browser (easiest to debug): http://localhost:8069/web/tests?debug=assets
 //   then filter on "@campus_event";
 // * from the command line (needs Chrome/Chromium):
-//     ./odoo-bin --addons-path addons,../odoo-demo/addons -d demo \
+//     ./odoo-bin --addons-path addons,../demo/addons -d demo \
 //                --test-tags /campus_event --stop-after-init
 //
 // Many examples of field widget tests: addons/web/static/tests/views/fields/

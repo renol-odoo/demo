@@ -24,7 +24,7 @@ env:
   ODOO_REF: master  # pin a commit sha here if upstream master breaks the build
   MODULES: campus_library,campus_equipment,campus_event
   ODOO_ARGS: >-
-    --addons-path=addons,../odoo-demo/addons
+    --addons-path=addons,../demo/addons
     --db_host=localhost --db_port=5432 --db_user=odoo --db_password=odoo
     -d runbot
 
@@ -51,9 +51,9 @@ jobs:
       - name: Checkout workshop addons
         uses: actions/checkout@v7
         with:
-          path: odoo-demo
+          path: demo
 
-      - uses: ./odoo-demo/.github/actions/setup-odoo
+      - uses: ./demo/.github/actions/setup-odoo
         with:
           odoo-repository: ${{ env.ODOO_REPOSITORY }}
           odoo-ref: ${{ env.ODOO_REF }}
@@ -95,7 +95,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          path: odoo-demo
+          path: demo
           fetch-depth: 0
 
       # ruff.toml extends Odoo's own ruff configuration (../odoo/ruff.toml)
@@ -114,14 +114,14 @@ jobs:
           RUFF_VERSION: "0.17.6"
 
       - name: Check Python code (whitespace, blank lines, imports, ...)
-        working-directory: odoo-demo
+        working-directory: demo
         run: |
           ruff check --output-format=github addons \
             || { echo "::error::Fix with: ruff check --fix addons"; exit 1; }
 
       - name: Check commit messages
         if: always()
-        working-directory: odoo-demo
+        working-directory: demo
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD: ${{ github.event.pull_request.head.sha }}
@@ -186,9 +186,9 @@ jobs:
       - name: Checkout workshop addons
         uses: actions/checkout@v7
         with:
-          path: odoo-demo
+          path: demo
 
-      - uses: ./odoo-demo/.github/actions/setup-odoo
+      - uses: ./demo/.github/actions/setup-odoo
         with:
           odoo-repository: ${{ env.ODOO_REPOSITORY }}
           odoo-ref: ${{ env.ODOO_REF }}

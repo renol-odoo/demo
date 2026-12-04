@@ -3,7 +3,7 @@ from datetime import date
 from odoo.tests import TransactionCase, freeze_time, tagged
 
 # How to run these tests (from the odoo/ folder):
-#   ./odoo-bin --addons-path=addons,../odoo-demo/addons -d demo \
+#   ./odoo-bin --addons-path=addons,../demo/addons -d demo \
 #              --test-tags=/campus_library --stop-after-init
 # Add "-u campus_library" if you changed Python fields, XML or CSV files.
 
