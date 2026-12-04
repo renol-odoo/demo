@@ -20,7 +20,7 @@ Each one has **one bug**. Pick **one** challenge based on your preferences
 (sorted from the easiest to the hardest):
 
 | Topic | Module | Spec | Difficulty |
-|------------|-------|--------|------|
+|-------|--------|------|------------|
 | Backend, fields & business logic | `campus_library` | [specs/01_campus_library.md](specs/01_campus_library.md) | ⭐ |
 | Security, user groups & access rights | `campus_equipment` | [specs/02_campus_equipment.md](specs/02_campus_equipment.md) | ⭐⭐ |
 | User interface, views & JavaScript | `campus_event` | [specs/03_campus_event.md](specs/03_campus_event.md) | ⭐⭐⭐ |
@@ -100,16 +100,14 @@ Create a database with the workshop modules **and their demo data**:
 ```bash
 cd odoo
 git switch master
-./odoo-bin --addons-path=addons,../demo/addons \
-           -d demo -i base,web --with-demo --dev=all
+./odoo-bin --addons-path=addons,../demo/addons -d demo --with-demo --dev=all \
+           -i campus_library,campus_equipment,campus_event
 ```
 
 Open <http://localhost:8069> and log in with `admin` / `admin`.
 
-Congrats, you're now running locally your own Odoo Community ! 🥳
-
-`--dev=all` reloads the server when you change Python files and
-re-reads XML views, which saves time. More details on odoo CLI [here](https://www.odoo.com/documentation/master/developer/reference/cli.html)  
+`--dev=all` reloads the server when you change Python files and re-reads XML
+views. See the [command-line reference](https://www.odoo.com/documentation/master/developer/reference/cli.html).
 
 **Developer mode:** add `?debug=1` to the URL, e.g. `http://localhost:8069/odoo?debug=1`.
 It unlocks the *Settings → Technical* menu, where you can inspect models, fields,
@@ -136,12 +134,10 @@ Never work directly on `master`:
 git switch -c master-<target_module>-<short_description>-<your-initials>
 ```
 
-The tickets were reported by customers running the stable version **20.0**. To
-keep things simple, we reproduce and fix them on `master`. In reality, the fix
-would be made on the oldest supported version that has the bug (20.0 here),
-following the "stable" policy, and then forward-ported to the newer versions
-(and adapted where needed).
-
+The tickets come from customers on the stable version **20.0**. To keep things
+simple, we fix them on `master`. In reality, the fix goes to the oldest
+supported version that has the bug (20.0), then is forward-ported to the newer
+ones.
 
 ### Step 4: Find the root cause
 Read the code of the module. Form hypotheses, check them (in the code, in
@@ -168,6 +164,8 @@ Run the tests of your module:
            -u campus_library --test-tags=/campus_library --stop-after-init
 ```
 
+With `-u`, the JavaScript tests are not run: run them without it.
+
 JavaScript tests can also be run in your browser (easier to debug):
 open <http://localhost:8069/web/tests?debug=assets> and filter on `@campus_event`.
 
@@ -184,9 +182,9 @@ Odoo uses a [commit message convention](https://www.odoo.com/documentation/maste
 ```
 [FIX] <module_name>: <short summary>
 
-- How to reproduce: explain how to reproduce the bug
-- Cause: describe the technical reason for that bug to happend
-- Solution: explain how you fixed it
+- How to reproduce: the steps that show the bug
+- Cause: the technical reason of the bug
+- Solution: what you changed, and why
 ```
 
 Tags: `[FIX]` bug fix, `[IMP]` improvement, `[ADD]` new module, `[REF]`
@@ -229,9 +227,10 @@ GitHub Actions builds every push to your PR (see the *Checks* tab):
   on the next push, or when the PR is closed, and then removes the label: add
   it again to get a new one.
 
-`ci/runbot` and `ci/style` must be green before your PR can be merged. Red? Open the failing job,
-read the log, fix, then `git commit --amend` and `git push --force-with-lease`:
-a new build starts, and the previous one is cancelled.
+`ci/runbot` and `ci/style` must be green before your PR can be merged. Red?
+Open the failing job, read the log, fix, then `git commit --amend` and
+`git push --force-with-lease`: a new build starts, and the previous one is
+cancelled.
 
 ### Step 9: Code review
 Every PR needs **2 approvals**, from 2 different people with 2 different roles.
@@ -248,9 +247,9 @@ on yours:
   * Is the commit message clear for someone who reads it in 2 years?
 
 Say which role you play in your review comment. When the PR is good, the
-reviewer **approves** it (*Files changed → Review
-changes → Approve*). If changes are needed, the reviewer picks *Request changes*,
-and the author pushes a new version of the commit:
+reviewer **approves** it (*Files changed → Review changes → Approve*). If
+changes are needed, the reviewer picks *Request changes*, and the author pushes
+a new version of the commit:
 
 ```bash
 git commit --amend          # keep one clean commit

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Users (login / password) : alice / alice, charlie / charlie, bob / bob -->
+    <!-- Users (login / password): alice / alice, charlie / charlie, bob / bob -->
     <record id="user_alice" model="res.users" context="{'no_reset_password': True}">
         <field name="name">Alice (student)</field>
         <field name="login">alice</field>

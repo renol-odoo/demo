@@ -55,7 +55,6 @@ test("seats badge in list view", async () => {
     await mountView({
         resModel: "campus.event",
         type: "list",
-        resIds: [1, 2, 3],
         arch: `
             <list>
                 <field name="name"/>
@@ -65,7 +64,8 @@ test("seats badge in list view", async () => {
 
     // expect(...): the checks. Strings are CSS selectors on the page.
     // Other useful helpers from web_test_helpers: contains(selector).click() /
-    // .edit("value") to interact like a user, pagerNext() for the form pager...
+    // .edit("value") to interact like a user, pagerNext() for the form pager
+    // (give mountView the ids to browse: resIds: [1, 2, 3])...
     expect(queryAllTexts(".o_seats_badge")).toEqual([
         "28 seats available",
         "Sold out",
