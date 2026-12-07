@@ -1,0 +1,11 @@
+.o_main_navbar .o_navbar_apps_menu .o_home_apps_toggle {
+    --NavBar-entry-padding-left: var(--o-horizontal-padding);
+
+    @extend %-main-navbar-entry-base;
+    font-size: var(--o-navbar-brand-font-size);
+}
+
+// Already on the home screen: the button that opens it is useless
+.o_web_client:has(.o_home_apps) .o_main_navbar .o_navbar_apps_menu {
+    display: none;
+}

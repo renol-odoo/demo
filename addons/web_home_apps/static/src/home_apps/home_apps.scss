@@ -1,0 +1,138 @@
+$o-home-apps-icon-size: 70px;
+$o-home-apps-base: #1b1530;
+
+// The background covers the whole web client (navbar included) while the
+// home screen is displayed, like a desktop wallpaper.
+.o_web_client:has(.o_home_apps) {
+    background-color: $o-home-apps-base;
+    // two large soft lights over a dark base
+    background-image:
+        radial-gradient(ellipse 120% 120% at 50% 100%, rgba(#1fb6c1, 0.45) 0%, transparent 65%);
+
+    .o_action_manager {
+        background: transparent;
+    }
+
+    .o_main_navbar {
+        --o-navbar-background: transparent;
+        --NavBar-entry-backgroundColor: transparent;
+        border-bottom-color: transparent;
+    }
+}
+
+.o_home_apps {
+    background: transparent;
+    color: #fff;
+
+    .o_home_apps_container {
+        max-width: 880px;
+    }
+
+    // frosted glass search pill
+    .o_home_apps_search {
+        max-width: 520px;
+        padding: 0.35rem 0.75rem;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(14px) saturate(140%);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+
+        &:focus-within {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 255, 255, 0.35);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25), 0 0 0 4px rgba(255, 255, 255, 0.08);
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.55);
+        }
+
+        .form-control:focus {
+            box-shadow: none;
+        }
+    }
+
+    .o_home_apps_grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(116px, 1fr));
+        gap: 1.25rem 0.75rem;
+    }
+
+    .o_home_apps_item {
+        border: 1px solid transparent;
+        transition: background-color 0.2s, border-color 0.2s;
+        animation: o-home-apps-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+        @for $i from 1 through 24 {
+            &:nth-child(#{$i}) {
+                animation-delay: #{$i * 0.02}s;
+            }
+        }
+
+        &:hover,
+        &.o_focused {
+            background-color: rgba(255, 255, 255, 0.09);
+            border-color: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(10px);
+        }
+
+        &:focus-visible {
+            outline: 2px solid rgba(255, 255, 255, 0.6);
+            outline-offset: 2px;
+        }
+
+        .o_app_icon {
+            width: $o-home-apps-icon-size;
+            height: $o-home-apps-icon-size;
+            border-radius: 18px !important;
+            object-fit: cover;
+            box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.55), 0 2px 4px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s;
+        }
+
+        &:hover .o_app_icon,
+        &.o_focused .o_app_icon {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 16px 30px -10px rgba(0, 0, 0, 0.6), 0 3px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        &:active .o_app_icon {
+            transform: scale(0.97);
+        }
+
+        .o_app_icon_default {
+            background: linear-gradient(145deg, #fff, #e9e4f2);
+            color: $o-brand-odoo;
+        }
+
+        .o_caption {
+            font-size: 0.9rem;
+            font-weight: 500;
+            line-height: 1.2;
+            letter-spacing: 0.01em;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+            overflow-wrap: anywhere;
+        }
+    }
+}
+
+@keyframes o-home-apps-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o_home_apps .o_home_apps_item,
+    .o_home_apps .o_home_apps_item .o_app_icon {
+        animation: none;
+        transition: none;
+    }
+}
