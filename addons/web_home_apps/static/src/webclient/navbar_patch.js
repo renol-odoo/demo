@@ -1,8 +1,17 @@
 import { patch } from "@web/core/utils/patch";
 import { NavBar } from "@web/webclient/navbar/navbar";
-import { HOME_APPS_ACTION } from "../home_apps/home_apps";
+import { HOME_APPS_ACTION, isHomeAppsDisplayed } from "../home_apps/home_apps";
 
 patch(NavBar.prototype, {
+    /**
+     * No current app on the home screen: hide its name and its menus.
+     *
+     * @override
+     */
+    get currentApp() {
+        return isHomeAppsDisplayed() ? null : super.currentApp;
+    },
+
     get homeAppsHref() {
         const mode = this.debugMode.toString();
         return mode ? `/odoo/home?debug=${mode}` : "/odoo/home";

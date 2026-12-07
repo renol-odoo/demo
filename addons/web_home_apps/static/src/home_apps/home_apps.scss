@@ -14,7 +14,8 @@ $o-home-apps-base: #1b1530;
     }
 
     .o_main_navbar {
-        --o-navbar-background: transparent;
+        --o-navbar-background: transparent; // master
+        background: transparent; // 20.0 (no css variable)
         --NavBar-entry-backgroundColor: transparent;
         border-bottom-color: transparent;
     }

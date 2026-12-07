@@ -8,7 +8,6 @@ import {
     contains,
     defineActions,
     defineMenus,
-    getService,
     mountWithCleanup,
 } from "@web/../tests/web_test_helpers";
 import { registry } from "@web/core/registry";
@@ -85,5 +84,4 @@ test("open an app, then come back with the navbar button", async () => {
     expect(".o_test_app_action").toHaveCount(0);
     expect(".o_main_navbar .o_menu_brand").toHaveCount(0);
     expect(".o_navbar_apps_menu .o_home_apps_toggle").not.toBeVisible();
-    expect(getService("menu").getCurrentApp()).toBe(null);
 });

@@ -1,28 +1,26 @@
-import { Component, onMounted, proxy, signal, useProps, usePlugin } from "@odoo/owl";
+import {
+    Component,
+    onMounted,
+    onWillUnmount,
+    proxy,
+    signal,
+    useProps,
+    usePlugin,
+} from "@odoo/owl";
 import { DebugModePlugin } from "@web/core/debug_mode_plugin";
 import { registry } from "@web/core/registry";
 import { useAutofocus, useService } from "@web/core/utils/hooks";
 import { fuzzyLookup } from "@web/core/utils/search";
 import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
-import { MenuPlugin } from "@web/webclient/menus/menu_plugin";
 
 export const HOME_APPS_ACTION = "web_home_apps.action_home_apps";
 export const HOME_APPS_TAG = "web_home_apps.home";
 
 /**
- * The home screen has no app: forget the current one, so that the navbar does
- * not display the name and the menus of the last app the user visited.
- *
- * @param {MenuPlugin} menuPlugin
- * @param {EventBus} bus
+ * Whether the home screen is displayed. The home screen has no app: while it is
+ * displayed, the navbar hides the name and the menus of the last visited app.
  */
-export function resetCurrentApp(menuPlugin, bus) {
-    if (menuPlugin.getCurrentApp()) {
-        menuPlugin.currentAppId.set(null);
-        bus.trigger("MENUS:APP-CHANGED");
-    }
-    sessionStorage.removeItem("menu_id");
-}
+export const isHomeAppsDisplayed = signal(false);
 
 /**
  * Client action displaying all the installed apps (the root menus the user can
@@ -33,18 +31,27 @@ export class HomeApps extends Component {
     props = useProps({ ...standardActionServiceProps });
 
     inputRef = signal.ref();
-    menuPlugin = usePlugin(MenuPlugin);
     debugMode = usePlugin(DebugModePlugin);
 
     setup() {
         this.ui = proxy(useService("ui"));
         this.state = proxy({ query: "", focusedIndex: null });
         useAutofocus({ ref: this.inputRef });
-        onMounted(() => resetCurrentApp(this.menuPlugin, this.env.bus));
+        // the "menu" service is a plugin in master, a service in 20.0: works with both
+        this.menuService = useService("menu");
+        const setDisplayed = (displayed) => {
+            isHomeAppsDisplayed.set(displayed);
+            this.env.bus.trigger("MENUS:APP-CHANGED"); // re-renders the navbar
+        };
+        onMounted(() => {
+            sessionStorage.removeItem("menu_id");
+            setDisplayed(true);
+        });
+        onWillUnmount(() => setDisplayed(false));
     }
 
     get apps() {
-        return this.menuPlugin.getApps().map((app) => {
+        return this.menuService.getApps().map((app) => {
             const [iconClass, iconColor, iconBackground] = (app.webIcon || "").split(",");
             return { ...app, iconClass, iconColor, iconBackground };
         });
@@ -67,7 +74,7 @@ export class HomeApps extends Component {
 
     openApp(app) {
         if (app) {
-            this.menuPlugin.selectMenu(app);
+            this.menuService.selectMenu(app);
         }
     }
 
