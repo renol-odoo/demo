@@ -15,6 +15,7 @@ of Odoo Enterprise.
 * type to filter the apps, use the arrow keys and Enter to open one.
     """,
     'depends': ['web'],
+    'auto_install': True,
     'data': [
         'views/web_home_apps_actions.xml',
     ],

@@ -1,8 +1,23 @@
+// Looks like the other navbar entries. Plain CSS only: the navbar SCSS variables
+// and placeholders are compiled in another chunk, they are not available here.
 .o_main_navbar .o_navbar_apps_menu .o_home_apps_toggle {
-    --NavBar-entry-padding-left: var(--o-horizontal-padding);
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding: 0 var(--o-horizontal-padding, 1rem);
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+    color: var(--NavBar-entry-color, rgba(255, 255, 255, 0.9));
+    font-size: 1.2em;
+    user-select: none;
 
-    @extend %-main-navbar-entry-base;
-    font-size: var(--o-navbar-brand-font-size);
+    &:hover,
+    &:focus-visible {
+        background-color: rgba(0, 0, 0, 0.08);
+        color: var(--NavBar-entry-color--hover, #fff);
+    }
 }
 
 // Already on the home screen: the button that opens it is useless
