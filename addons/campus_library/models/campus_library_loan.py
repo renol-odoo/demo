@@ -45,7 +45,7 @@ class CampusLibraryLoan(models.Model):
             else:
                 loan.display_name = f"{loan.book_id.name or ''} ({loan.member_id.name or ''})"
 
-    @api.depends('loan_date')
+    @api.depends('loan_date', 'member_id.member_type')
     def _compute_due_date(self):
         """ Due date = loan date + loan duration of the member (spec § 3.1). """
         # compute methods receive several records at once ("self" is a recordset):
