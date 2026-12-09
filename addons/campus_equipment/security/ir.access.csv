@@ -1,5 +1,5 @@
 id,name,model_id,group_id/id,operation,domain
 access_campus_equipment_user,Equipment: lab users can see the equipment,campus.equipment,campus_equipment.group_user,r,
 access_campus_equipment_manager,Equipment: lab managers manage the equipment,campus.equipment,campus_equipment.group_manager,crud,
-access_campus_equipment_loan_own,Loans: lab users manage their own requests,campus.equipment.loan,,cru,"[('requester_id', '=', user.id)]"
+access_campus_equipment_loan_own,Loans: lab users manage their own requests,campus.equipment.loan,campus_equipment.group_user,cru,"[('requester_id', '=', user.id)]"
 access_campus_equipment_loan_manager,Loans: lab managers manage all requests,campus.equipment.loan,campus_equipment.group_manager,crud,
