@@ -1,6 +1,6 @@
 from datetime import date
 
-from odoo.tests import TransactionCase, freeze_time, tagged
+from odoo.tests import Form, TransactionCase, freeze_time, tagged
 
 # How to run these tests (from the odoo/ folder):
 #   ./odoo-bin --addons-path=addons,../demo/addons -d demo \
@@ -46,6 +46,46 @@ class TestCampusLibraryLoan(TransactionCase):
             'loan_date': date(2026, 11, 2),
         })
         self.assertEqual(loan.due_date, date(2026, 12, 2))
+
+    def test_due_date_member_change(self):
+        """ Changing the member of a loan updates its due date. """
+        loan = self.env['campus.library.loan'].create({
+            'book_id': self.book.id,
+            'member_id': self.student.id,
+            'loan_date': date(2026, 11, 2),
+        })
+        self.assertEqual(loan.due_date, date(2026, 11, 16))
+
+        loan.member_id = self.teacher
+        self.assertEqual(loan.due_date, date(2026, 12, 2))
+
+        loan.member_id = self.student
+        self.assertEqual(loan.due_date, date(2026, 11, 16))
+
+    def test_due_date_member_change_in_form(self):
+        """ The due date is updated live in the form, before saving. """
+        with Form(self.env['campus.library.loan']) as form:
+            form.book_id = self.book
+            form.loan_date = date(2026, 11, 2)
+            form.member_id = self.student
+            self.assertEqual(form.due_date, date(2026, 11, 16))
+            form.member_id = self.teacher
+            self.assertEqual(form.due_date, date(2026, 12, 2))
+
+    def test_due_date_member_type_change(self):
+        """ Changing the type of a member updates the due date of their loans. """
+        loan = self.env['campus.library.loan'].create({
+            'book_id': self.book.id,
+            'member_id': self.student.id,
+            'loan_date': date(2026, 11, 2),
+        })
+        self.assertEqual(loan.due_date, date(2026, 11, 16))
+
+        self.student.member_type = 'staff'
+        self.assertEqual(loan.due_date, date(2026, 12, 2))
+
+        self.student.member_type = 'student'
+        self.assertEqual(loan.due_date, date(2026, 11, 16))
 
     @freeze_time('2026-11-20')  # "today" is 2026-11-20 during this test
     def test_late_loans(self):
