@@ -68,7 +68,7 @@ campus_xxx/
 ## 3. Setup
 
 Your machine needs an **[Odoo Community](https://github.com/odoo/odoo)**
-checkout (`odoo/`) and a running **PostgreSQL**.
+checkout (`odoo/`) and a running **PostgreSQL**. [Installation gide](https://www.odoo.com/documentation/master/administration/on_premise/source.html)
 
 You also need a **GitHub account**. Give your GitHub username to the
 facilitator: you'll receive an invitation to collaborate on this repository (by
@@ -100,9 +100,10 @@ Create a database with the workshop modules **and their demo data**:
 ```bash
 cd odoo
 git switch master
-./odoo-bin --addons-path=addons,../demo/addons -d demo --with-demo --dev=all \
-           -i campus_library,campus_equipment,campus_event
+./odoo-bin --addons-path=addons,../demo/addons -d demo --with-demo --dev=all -i base,web
 ```
+
+> For windows users, you might have to add those options to allow connection to the postgerSQL db: `-r dbuser -w dbpassword`
 
 Open <http://localhost:8069> and log in with `admin` / `admin`.
 
