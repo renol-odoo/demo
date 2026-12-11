@@ -29,6 +29,42 @@ class TestCampusEquipmentLoan(TransactionCase):
             **values,
         })
 
+    def test_student_sees_only_own_requests(self):
+        own_loan = self._create_loan(self.student)
+        other_student = new_test_user(self.env, login='test_other_student', groups='campus_equipment.group_user')
+        other_loan = self._create_loan(other_student)
+
+        visible = self.env['campus.equipment.loan'].with_user(self.student).search([])
+
+        self.assertIn(own_loan, visible)
+        self.assertNotIn(other_loan, visible)
+
+    def test_lab_manager_sees_all_requests(self):
+        student_loan = self._create_loan(self.student)
+        manager_loan = self._create_loan(self.lab_manager)
+
+        visible = self.env['campus.equipment.loan'].with_user(self.lab_manager).search([])
+
+        self.assertIn(student_loan, visible)
+        self.assertIn(manager_loan, visible)
+
+    def test_student_can_request_a_loan(self):
+        self.raspberry.with_user(self.student).action_request_loan()
+
+        loan = self.env['campus.equipment.loan'].with_user(self.student).search([('equipment_id', '=', self.raspberry.id)])
+        self.assertEqual(len(loan), 1)
+        self.assertEqual(loan.requester_id, self.student)
+        self.assertEqual(loan.state, 'requested')
+
+    def test_student_cannot_delete_request(self):
+        loan = self._create_loan(self.student)
+        with self.assertRaises(AccessError):
+            loan.with_user(self.student).unlink()
+
+    def test_student_cannot_edit_equipment(self):
+        with self.assertRaises(AccessError):
+            self.raspberry.with_user(self.student).write({'name': "Hacked"})
+
     def test_student_cannot_approve_request(self):
         loan = self._create_loan(self.student)
         with self.assertRaises(AccessError):
